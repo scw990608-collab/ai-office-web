@@ -9,6 +9,6 @@
  *    예: https://ai-office-relay.onrender.com
  */
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+  GOOGLE_CLIENT_ID: "173487868521-g16i3fbnud7389uok97ehbplotmtvac0.apps.googleusercontent.com",
   RELAY_URL: "https://YOUR-RENDER-SERVICE.onrender.com",
 };
