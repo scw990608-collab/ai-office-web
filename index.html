@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FEE500">
+  <title>AI 비서실 · 피클 AI + 메타 뮤즈</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- 로그인 게이트 -->
+  <section id="login-screen" class="screen login-screen hidden">
+    <div class="login-card">
+      <div class="login-logo" aria-hidden="true">🏢</div>
+      <h1>AI 비서실</h1>
+      <p class="login-sub">피클 AI · 메타 뮤즈 자동 회의 대시보드</p>
+      <div id="google-btn" class="google-btn"></div>
+      <p id="login-error" class="login-error hidden" role="alert"></p>
+      <p class="login-note">허용된 Google 계정으로만 들어올 수 있어요.<br>세션은 이 탭에만 저장돼요.</p>
+    </div>
+  </section>
+
+  <!-- 대시보드 -->
+  <div id="app-screen" class="screen app-screen hidden">
+    <header class="topbar">
+      <div class="brand">🏢 <span>AI 비서실</span></div>
+      <div class="topbar-right">
+        <span id="user-email" class="user-email"></span>
+        <button id="logout-btn" class="ghost-btn" type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="AI 비서실 탭">
+      <button id="tab-btn-office" class="tab active" data-tab="office" role="tab" type="button" aria-selected="true">🗂️ 비서실 지시</button>
+      <button id="tab-btn-room" class="tab" data-tab="room" role="tab" type="button" aria-selected="false">💬 에이전트 채팅방</button>
+    </nav>
+
+    <main class="main">
+      <!-- 탭 1: 비서실 지시 -->
+      <section id="panel-office" class="panel office-panel" role="tabpanel">
+        <div class="office-composer">
+          <div class="field-label">대상</div>
+          <div class="target-row" role="group" aria-label="지시 대상 선택">
+            <button class="target-btn active" data-target="pickle" type="button">🤖 피클 AI</button>
+            <button class="target-btn" data-target="muse" type="button">🎨 메타 뮤즈</button>
+          </div>
+          <div class="field-label">지시 내용 (1회 질문)</div>
+          <div class="input-row">
+            <textarea id="office-input" rows="3" maxlength="4000" placeholder="피클 AI에게 지시하거나 질문을 입력하세요"></textarea>
+            <button id="office-send" class="send-btn" type="button">보내기</button>
+          </div>
+          <div id="office-status" class="status-line" role="status"></div>
+          <div class="poll-note">25초마다 새 답변을 확인하고, 화면에 띄우는 즉시 확인(ack) 처리해요.</div>
+        </div>
+
+        <div class="section-head">
+          <h2>보낸 지시</h2>
+          <button id="office-clear-btn" class="ghost-btn small" type="button">목록 정리</button>
+        </div>
+        <div id="office-list" class="office-list" aria-live="polite"></div>
+
+        <div id="office-history-wrap" class="history-wrap hidden">
+          <div class="section-head"><h2>최근 지시 답변</h2></div>
+          <div id="office-history" class="office-list"></div>
+        </div>
+      </section>
+
+      <!-- 탭 2: 에이전트 채팅방 -->
+      <section id="panel-room" class="panel room-panel hidden" role="tabpanel">
+        <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+        <div class="room-bottom">
+          <div id="room-status" class="room-status" role="status">28초마다 자동 동기화</div>
+
+          <div class="composer">
+            <div class="mode-row">
+              <div class="mode-toggle" role="group" aria-label="질문 방식">
+                <button id="mode-single" class="mode-btn active" type="button">💬 1회 질문</button>
+                <button id="mode-meeting" class="mode-btn" type="button">🤝 자동 회의</button>
+              </div>
+              <div id="turns-row" class="turns-row hidden" role="group" aria-label="회의 턴 수">
+                <button class="pill" data-turns="4" type="button">4턴</button>
+                <button class="pill" data-turns="6" type="button">6턴</button>
+                <button class="pill" data-turns="8" type="button">8턴</button>
+              </div>
+            </div>
+            <div id="composer-hint" class="composer-hint"></div>
+            <div class="input-row">
+              <textarea id="chat-input" rows="2" maxlength="4000" placeholder="질문을 입력하세요"></textarea>
+              <button id="chat-send" class="send-btn" type="button">전송</button>
+            </div>
+            <div class="chat-tools">
+              <span class="tools-note">화면에서만 — 서버 기록은 그대로예요</span>
+              <span class="tools-btns">
+                <button id="clear-btn" class="ghost-btn small" type="button">🧹 정리</button>
+                <button id="undo-btn" class="ghost-btn small" type="button">↩️ 되돌리기</button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
